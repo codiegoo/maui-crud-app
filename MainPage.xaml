@@ -1,0 +1,43 @@
+﻿<ContentPage
+    x:Class="maui_crud_app.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Contactos">
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <Label Text="Nombre" />
+        <Entry Text="{Binding Name}" Placeholder="Nombre" />
+
+        <Label Text="Email" />
+        <Entry Text="{Binding Email}" Placeholder="correo@ejemplo.com" Keyboard="Email" />
+
+        <Label Text="Teléfono" />
+        <Entry Text="{Binding Phone}" Placeholder="Teléfono" Keyboard="Telephone" />
+
+        <HorizontalStackLayout Spacing="10" Margin="0,10,0,10">
+            <Button Text="Guardar" Command="{Binding SaveCommand}" />
+            <Button Text="Eliminar" Command="{Binding DeleteCommand}" />
+            <Button Text="Limpiar" Command="{Binding ClearCommand}" />
+        </HorizontalStackLayout>
+
+        <Label Text="Contactos guardados" FontAttributes="Bold" Margin="0,10,0,0" />
+
+        <CollectionView ItemsSource="{Binding Contacts}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedContact}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding Email}" FontSize="12" />
+                            <Label Text="{Binding Phone}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
